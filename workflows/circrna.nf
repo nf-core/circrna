@@ -334,6 +334,7 @@ workflow CIRCRNA {
 
     ch_multiqc_logo_files = ch_multiqc_logo
         .collect()
+        .ifEmpty([])
         .map { logos -> [logos] }
     // double-wrap so combine appends [logos] as one element
 
